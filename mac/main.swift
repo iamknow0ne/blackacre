@@ -17,7 +17,7 @@ final class Files: NSObject, WKURLSchemeHandler {
 final class App: NSObject, NSApplicationDelegate {
     var win: NSWindow!; var web: WKWebView!; let files = Files()
     func applicationDidFinishLaunching(_ n: Notification) {
-        let c = WKWebViewConfiguration(); c.setURLSchemeHandler(files, forURLScheme: "blackacre"); c.mediaTypesRequiringUserActionForPlayback = []
+        let c = WKWebViewConfiguration(); c.setURLSchemeHandler(files, forURLScheme: "blackacre"); c.mediaTypesRequiringUserActionForPlayback = []; if #available(macOS 12.3, *) { c.preferences.isElementFullscreenEnabled = true }
         web = WKWebView(frame: .zero, configuration: c); web.setValue(false, forKey: "drawsBackground")
         win = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1280, height: 720), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         win.title = "Black Acre"; win.backgroundColor = .black; win.contentView = web; win.collectionBehavior = [.fullScreenPrimary]; win.minSize = NSSize(width: 640, height: 400); win.center(); win.makeKeyAndOrderFront(nil); win.makeFirstResponder(web)

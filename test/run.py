@@ -12,7 +12,7 @@ class T:
         s.g.on('console',lambda m:s.log.append(m.text) if m.type in('error','warning') and 'GPU stall' not in m.text else None);s.g.on('pageerror',lambda e:s.log.append('PE '+str(e)))
         s.g.add_init_script('window.__manual=1;window.__shot=1');s.g.goto(f'http://127.0.0.1:{s.port}/index.html');
         for i in range(120):
-            if s.g.evaluate("window.__ba&&__ba.S.mode")=='title':break
+            if s.g.evaluate("window.__ba&&__ba.S.mode=='title'&&__ba.M.prog>=1"):break
             time.sleep(.5)
         s.js("""()=>{const b=__ba;b.K=(o={})=>{for(const a of b.I.A){b.I.held[a]=!!o[a];}b.I.axis.x=(o.right?1:0)-(o.left?1:0);b.I.axis.y=(o.down?1:0)-(o.up?1:0)};
         b.run=(n,keys={},press=[])=>{for(let i=0;i<n;i++){for(const a of b.I.A)b.I.pressed[a]=false;b.I.pressed.any=false;if(i===0)for(const a of press)b.I.pressed[a]=true;b.K(keys);if(i===0)for(const a of press)b.I.held[a]=true;b.step(1/60);}}}""")

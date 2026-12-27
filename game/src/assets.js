@@ -10,7 +10,7 @@ async function piece(key) { const p = pack[key]; if (!p) return null; const s = 
 export async function loadCore(prog) {
   pack = window.__PACK ? await json(base + 'pack.json') : null;
   man = (pack ? pack.man : await json(base + 'env/manifest.json')) || {}; const names = Object.keys(man).filter(k => man[k].layer !== 'ui' && !/wallfill|_card/.test(k)); let d = 0; const tot = SPR.length + names.length + 8, tick = () => prog(++d / tot);
-  const UIN = ['title_bg', 'por_dolly', 'por_sowking', 'por_oldnail', 'por_harvest', 'por_mother', 'por_penny', 'por_operator']; const q = [...UIN.map(k => async () => { ui[k] = await img(base + `ui/${k}.png`); }), ...SPR.map(s => () => loadSprite(s)), ...names.map(k => () => loadEnv(k))]; await Promise.all(Array.from({ length: 10 }, async () => { while (q.length) { await q.shift()(); tick(); } }));
+  const UIN = ['title_bg', 'por_dolly', 'por_sowking', 'por_oldnail', 'por_harvest', 'por_mother', 'por_penny', 'por_operator', 'scars']; const q = [...UIN.map(k => async () => { ui[k] = await img(base + `ui/${k}.png`); }), ...SPR.map(s => () => loadSprite(s)), ...names.map(k => () => loadEnv(k))]; await Promise.all(Array.from({ length: 10 }, async () => { while (q.length) { await q.shift()(); tick(); } }));
 }
 async function loadEnv(k) { const m = man[k]; if (m.layer === 'ui') { ui[k] = await img(base + `ui/${k}.png`); return; } const [a, n] = await Promise.all(pack ? [piece(k), piece(k + '_n')] : [img(base + `env/${k}.png`), m.n === false ? null : img(base + `env/${k}_n.png`)]); if (!a) return; env[k] = { ...m, k, img: a, nimg: n, tx: { a: G.upload(a, 0, 0, { rep: true }), n: n && G.upload(n, 0, 0, { rep: true }), w: a.width, h: a.height } }; }
 // ---- procedural fx atlas ----

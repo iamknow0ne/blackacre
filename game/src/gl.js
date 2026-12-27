@@ -53,14 +53,14 @@ const FB = `#version 300 es
 precision highp float;in vec2 uv;uniform sampler2D S;uniform vec2 px;uniform float th;out vec4 o;
 void main(){vec3 c=vec3(0);float w=0.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){float k=(x==0?2.:1.)*(y==0?2.:1.);vec3 s=texture(S,uv+vec2(x,y)*px).rgb;if(th>0.){float m=max(s.r,max(s.g,s.b));s*=clamp((m-th)/max(m,.001),0.,1.);s=min(s,vec3(2.5));}c+=s*k;w+=k;}o=vec4(c/w,1);}`;
 const FF = `#version 300 es
-precision highp float;in vec2 uv;uniform sampler2D S,B1,B2,B3;uniform vec2 R,O;uniform float t,hurt,fade,ca,sat,scan;uniform vec3 lift,gain;out vec4 o;
+precision highp float;in vec2 uv;uniform sampler2D S,B1,B2,B3;uniform vec2 R,O;uniform float t,hurt,fade,ca,sat,scan,bl,gr,vg,bri,con;uniform vec3 lift,gain;out vec4 o;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 vec3 smp(vec2 u){vec2 p=u*R;vec2 f=fract(p)-.5,s=O/R;vec2 k=clamp(f*s+sign(f)*0.,-.5,.5);vec2 i=floor(p)+.5;vec2 e=max(abs(f)*1.-(.5-.5/s),0.)*s*sign(f);return texture(S,(i+e)/R).rgb;}
 void main(){vec2 u=uv;vec2 q=u-.5;vec3 c;if(ca>0.){c=vec3(smp(u+q*ca*.012).r,smp(u).g,smp(u-q*ca*.012).b);}else c=smp(u);
-vec3 b=texture(B1,u).rgb*.42+texture(B2,u).rgb*.5+texture(B3,u).rgb*.6;c+=b;
-float v=dot(q*vec2(1.,.9),q*vec2(1.,.9));c*=1.-smoothstep(.10,.52,v)*.75;c+=vec3(.34,.0,.012)*hurt*smoothstep(.04,.4,v);
+vec3 b=texture(B1,u).rgb*.42+texture(B2,u).rgb*.5+texture(B3,u).rgb*.6;c+=b*bl;
+float v=dot(q*vec2(1.,.9),q*vec2(1.,.9));c*=1.-smoothstep(.10,.52,v)*.75*vg;c+=vec3(.34,.0,.012)*hurt*smoothstep(.04,.4,v);
 c=1.-exp(-c*1.28);c=pow(c,vec3(1.06));float l=dot(c,vec3(.3,.6,.1));c=mix(vec3(l),c,sat);c=c*gain+lift*(1.-l);
-c+=(h(floor(u*O/2.)+floor(t*24.))-.5)*.030*(1.-l*.6);c*=1.-scan*.06*step(.5,fract(u.y*R.y));o=vec4(c*fade,1);}`;
+c+=(h(floor(u*O/2.)+floor(t*24.))-.5)*.030*gr*(1.-l*.6);c=(c-.32)*con+.32;c=max(c*bri,0.);if(scan>0.){float y=abs(fract(u.y*R.y)-.5)*2.;c*=1.+scan*(.10-.34*y*y);float m=mod(floor(u.x*O.x),3.);c*=mix(vec3(1.),vec3(m<.5?1.12:.94,m>.5&&m<1.5?1.12:.94,m>1.5?1.12:.94),scan*.8);}o=vec4(c*fade,1);}`;
 function mk(vs, fs) {
   const p = gl.createProgram();
   for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h) + s.slice(0, 200)); gl.attachShader(p, h); }
@@ -114,8 +114,9 @@ export function quad(tx, sx, sy, sw, sh, x, y, w, h, o = {}) {
 export const WHITE = { a: null, w: 1, h: 1 };
 export function rect(x, y, w, h, o) { quad(WHITE, 0, 0, 1, 1, x, y, w, h, o); }
 export function line(x0, y0, x1, y1, th, o) { const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy); quad(WHITE, 0, 0, 1, 1, (x0 + x1) / 2 - l / 2, (y0 + y1) / 2 - th / 2, l, th, { ...o, rot: Math.atan2(dy, dx) || 1e-6 }); }
-let lights = []; export function light(x, y, r, col, o = {}) { if (x < -r || y < -r || x > W + r || y > H + r || lights.length > 63) return; lights.push([x, y, r, o.z ?? 46, col[0] * (o.i ?? 1), col[1] * (o.i ?? 1), col[2] * (o.i ?? 1), o.vol ?? .35, o.sh ?? 1, o.dir ?? 0, o.cone ?? 0, 0]); }
+let lights = []; export function light(x, y, r, col, o = {}) { if (x < -r || y < -r || x > W + r || y > H + r || lights.length > 63) return; lights.push([x, y, r, o.z ?? 46, col[0] * (o.i ?? 1), col[1] * (o.i ?? 1), col[2] * (o.i ?? 1), o.vol ?? .35, fx.shadow ? o.sh ?? 1 : 0, o.dir ?? 0, o.cone ?? 0, 0]); }
 function use(p) { flush(); prog = p; gl.useProgram(p.p); if (p.u.R) gl.uniform2f(p.u.R, W, H); envU(p); }
+export const fx = { bloom: 1, grain: 1, vig: 1, bri: 1, con: 1, sat: 1, crt: 0, shadow: 1 };
 export const env = { t: 0, cx: 0, px: -999, py: 0 }; const envU = p => { if (p.u.tm) gl.uniform1f(p.u.tm, env.t); if (p.u.cx) gl.uniform1f(p.u.cx, env.cx); if (p.u.pl) gl.uniform2f(p.u.pl, env.px, env.py); };
 // distortion quads read a frozen copy of the scene
 export function warpBegin() { flush(); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, F.s); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, F.cp); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.FRAMEBUFFER, F.s); use(P.w); gl.uniform1i(P.w.u.A, 0); cur = null; } const CP = { get a() { return T.cp; }, w: 1, h: 1 };
@@ -130,8 +131,8 @@ export function shade(amb, rimc, cx, cy, rimd = -1) {
   gl.bindVertexArray(inst); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); cur = null; use(P.x); gl.uniform1i(P.x.u.A, 0);
 }
 export function end(o) {
-  flush(); gl.disable(gl.BLEND); gl.bindVertexArray(T.empty); use(P.b); let src = T.s, sw = W, sh = H; for (let i = 1; i <= 3; i++) { const w = W >> i, h = H >> i; gl.bindFramebuffer(gl.FRAMEBUFFER, F['b' + i]); gl.viewport(0, 0, w, h); bind(P.b.u.S, src, 0); gl.uniform2f(P.b.u.px, 1.2 / sw, 1.2 / sh); gl.uniform1f(P.b.u.th, i === 1 ? .62 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); src = T['b' + i]; sw = w; sh = h; }
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.viewport(view.vx, view.vy, view.vw, view.vh); use(P.f); const u = P.f.u; bind(u.S, T.s, 0); bind(u.B1, T.b1, 1); bind(u.B2, T.b2, 2); bind(u.B3, T.b3, 3); gl.uniform2f(u.O, view.vw, view.vh); gl.uniform1f(u.t, o.t || 0); gl.uniform1f(u.hurt, o.hurt || 0); gl.uniform1f(u.fade, o.fade ?? 1); gl.uniform1f(u.ca, o.ca || 0); gl.uniform1f(u.sat, o.sat ?? 1.05); gl.uniform1f(u.scan, o.scan ?? 0); gl.uniform3fv(u.lift, o.lift || [0, 0, 0]); gl.uniform3fv(u.gain, o.gain || [1, 1, 1]); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  flush(); gl.disable(gl.BLEND); gl.bindVertexArray(T.empty); use(P.b); let src = T.s, sw = W, sh = H; if (fx.bloom) for (let i = 1; i <= 3; i++) { const w = W >> i, h = H >> i; gl.bindFramebuffer(gl.FRAMEBUFFER, F['b' + i]); gl.viewport(0, 0, w, h); bind(P.b.u.S, src, 0); gl.uniform2f(P.b.u.px, 1.2 / sw, 1.2 / sh); gl.uniform1f(P.b.u.th, i === 1 ? .62 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3); src = T['b' + i]; sw = w; sh = h; }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.viewport(view.vx, view.vy, view.vw, view.vh); use(P.f); const u = P.f.u; bind(u.S, T.s, 0); bind(u.B1, T.b1, 1); bind(u.B2, T.b2, 2); bind(u.B3, T.b3, 3); gl.uniform2f(u.O, view.vw, view.vh); gl.uniform1f(u.t, o.t || 0); gl.uniform1f(u.hurt, o.hurt || 0); gl.uniform1f(u.fade, o.fade ?? 1); gl.uniform1f(u.ca, o.ca || 0); gl.uniform1f(u.sat, (o.sat ?? 1.05) * fx.sat); gl.uniform1f(u.scan, fx.crt); gl.uniform1f(u.bl, fx.bloom); gl.uniform1f(u.gr, fx.grain); gl.uniform1f(u.vg, fx.vig); gl.uniform1f(u.bri, fx.bri); gl.uniform1f(u.con, fx.con); gl.uniform3fv(u.lift, o.lift || [0, 0, 0]); gl.uniform3fv(u.gain, o.gain || [1, 1, 1]); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 // ---- persistent decals (blood, scorch, corpses) painted into a room-sized layer ----
 export class Decals {
