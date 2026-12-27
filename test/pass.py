@@ -1,0 +1,20 @@
+import sys;sys.path.insert(0,'/home/claude/ba/test')
+from run import T
+t=T(480,270)
+def go(name,id,x,y,ab,script,n=400,flags={}):
+    r=t.js("""([id,x,y,ab,src,n,flags])=>{const b=__ba,S=b.S;b.begin({ab,ash:200,mash:200,flags});b.enter(id,x+.5,y);S.ents=S.ents.filter(e=>!e.enemy);const f=eval('('+src+')');let path=[id];for(let i=0;i<n;i++){const q=f(S.P,S,i,b)||[{},[]];b.run(1,q[0],q[1]);if(S.room.id!==path[path.length-1]){path.push(S.room.id);S.ents=S.ents.filter(e=>!e.enemy);}if(S.mode==='relic'){b.I.pressed.any=true;for(let k=0;k<80;k++){b.I.pressed.any=true;b.step(1/60);}}}return [path.join('>'),S.P.cx/16|0,S.P.fy/16,S.P.st,S.P.s.hp,b.M.err]}""",[id,x,y,ab,script,n,flags]);print(name,r)
+D={'dash':1};A={'dash':1,'shotgun':1,'hook':1,'spurs':1,'crowstep':1,'rotgun':1}
+go('g4>s1 slide','g4',22,31,D,"(p,S,i)=>[{right:1},p.st==='move'&&p.dashCd<=0?['dash']:[]]",260)
+go('g4 walk blocked','g4',22,31,{},"(p,S,i)=>[{right:1},[]]",260)
+go('g2>g6 slide','g2',7,33,D,"(p,S,i)=>[{left:1},p.st==='move'&&p.dashCd<=0&&p.cx<126?['dash']:[]]",260)
+go('c2 well drop','c2',19,48,A,"(p,S,i)=>[{},[]]",200,{'boss_oldnail':1})
+go('c2 well shut','c2',19,48,A,"(p,S,i)=>[{},[]]",200,{})
+go('g7 hook','g7',38,14,{'dash':1,'hook':1},"(p,S,i)=>[{left:1},p.cx<36*16&&i%22===0&&p.st!=='hook'?['hook']:p.ground&&p.cx<36.4*16&&p.cx>34*16?['jump']:[]]",420)
+go('s3>s6 shotgun','s3',29,14,A,"(p,S,i)=>{if(p.g!=='s')return[{},['swap']];return[{right:1},i%50===0?['shoot']:[]]}",360,{'s3_1':1})
+go('k3>k5 rot','k3',26,48,A,"(p,S,i)=>{if(p.g!=='g')return[{},['swap']];return[{right:1},i%50===0?['shoot']:[]]}",360)
+go('g1>g2','g1',66,14,{},"(p,S,i)=>[{right:1},[]]",200)
+go('g2>g1','g2',4,14,{},"(p,S,i)=>[{left:1},[]]",200)
+go('wallclimb c2','c2',18,41,{'dash':1,'spurs':1},"(p,S,i)=>{S.w??=1;if(p.ground)S.w=1;const k=S.w>0?{right:1,jump:1}:{left:1,jump:1};if(p.wall&&!p.ground||p.wallNear()===S.w&&!p.ground&&p.vy>-150){S.w*=-1;return[k,['jump']]}return[k,p.ground?['jump']:[]]}",600)
+go('sg jump','k3',6,31,A,"(p,S,i)=>{if(p.g!=='s')return[{},['swap']];return i===20?[{jump:1},['jump']]:i>24&&i<60?[{down:1,jump:1},i===40?['shoot']:[]]:[{},[]]}",44)
+go('k3>g7 up','k3',14,8,A,"(p,S,i)=>{const w=p.wallNear();if(p.ground&&i<300&&S.room.id==='k3')return[{jump:1,left:p.cx>15*16?1:0,right:p.cx<14.5*16?1:0},['jump']];if(S.room.id==='g7')return[{right:1,jump:1},[]];S.d=S.d||1;if(w===S.d||(w&&p.vy>-60)){S.d=-w;return[{[w>0?'left':'right']:1,jump:1},['jump']]}return[{[S.d>0?'right':'left']:1,jump:1},p.vy>-20&&p.dj&&p.vy<40?['jump']:[]]}",500)
+print([l for l in t.log if '404' not in l and 'missing' not in l]);t.close()

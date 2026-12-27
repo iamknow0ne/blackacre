@@ -1,0 +1,7 @@
+exec(open('jobs.py').read().split('# ---- GUT')[0])
+a('gut','fg1n',1344,384,SIL+"close-up of one wrecked car on its side, stacked tyres, broken washing machine, trash heap, along the bottom, large objects",(1,2))
+a('sla','farn',1344,448,P+"no humans, side view, inside a huge dark factory, giant cylindrical boiler vats, thick ducts, pipes, catwalk stairs, dark brown-grey, very dark, spans the full width, simple background, flat magenta background",(1,2))
+a('sla','midn',1344,448,P+"no humans, side view, row of beef carcasses hanging from an overhead steel rail, between steel support pillars, very dark, dim red light, spans the full width, simple background, flat green background",(1,2))
+a('sla','fg2n',1344,384,SIL+"close-up of thick pipes with valve wheels, oil drums, coiled hose along the bottom, large objects, industrial",(1,2))
+a('cel','wallfill2',768,768,TEX+"flat dark grey stone rock surface, cracks, cave wall, no face",(1,2))
+json.dump(sum(J.values(),[]),open('extra2.json','w'))

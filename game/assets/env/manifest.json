@@ -1,0 +1,1710 @@
+{
+"gut_sky": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"gut_sky2": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"gut_far": {
+"w": 1024,
+"h": 236,
+"layer": "far",
+"parallax": 0.3,
+"tile": "x",
+"anchor": "floor",
+"n": false,
+"emit": true
+},
+"gut_mid": {
+"w": 1024,
+"h": 222,
+"layer": "mid",
+"parallax": 0.6,
+"tile": "x",
+"anchor": "floor",
+"n": false,
+"emit": true
+},
+"gut_mid2": {
+"w": 1024,
+"h": 231,
+"layer": "mid",
+"parallax": 0.6,
+"tile": "x",
+"anchor": "floor",
+"n": false,
+"emit": true
+},
+"gut_wall1": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+306,
+94,
+"#0effd4",
+66
+],
+[
+77,
+84,
+"#0fffd2",
+60
+],
+[
+195,
+201,
+"#0effd3",
+56
+],
+[
+413,
+92,
+"#0dffd4",
+54
+],
+[
+194,
+91,
+"#0fffd5",
+50
+],
+[
+80,
+203,
+"#12ffcf",
+50
+]
+]
+},
+"gut_wall4": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+355,
+164,
+"#ffcd0d",
+62
+],
+[
+483,
+160,
+"#ffbe09",
+54
+],
+[
+486,
+62,
+"#ffcb0c",
+50
+],
+[
+91,
+240,
+"#ffb211",
+50
+]
+]
+},
+"gut_wall7": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+330,
+45,
+"#1affeb",
+89
+],
+[
+88,
+45,
+"#1affe6",
+87
+],
+[
+261,
+46,
+"#1dffd4",
+66
+],
+[
+326,
+179,
+"#17ffe5",
+65
+],
+[
+179,
+54,
+"#17ffe5",
+61
+],
+[
+178,
+182,
+"#18ffe2",
+50
+]
+]
+},
+"gut_wall8": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": []
+},
+"gut_fg1": {
+"w": 512,
+"h": 109,
+"layer": "fg",
+"parallax": 1.35,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"gut_wall2": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"gut_wall3": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+372,
+132,
+"#ff2d84",
+230
+],
+[
+97,
+75,
+"#ff1282",
+92
+],
+[
+96,
+170,
+"#ff1281",
+91
+],
+[
+229,
+75,
+"#ff1a83",
+83
+],
+[
+221,
+167,
+"#ff1583",
+80
+],
+[
+419,
+21,
+"#ff5389",
+50
+]
+]
+},
+"gut_wall5": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"gut_wall6": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+24,
+148,
+"#ff0a78",
+101
+],
+[
+309,
+150,
+"#ff0877",
+94
+],
+[
+309,
+53,
+"#ff0777",
+91
+],
+[
+309,
+247,
+"#ff0876",
+90
+],
+[
+114,
+144,
+"#ff0976",
+87
+],
+[
+114,
+242,
+"#ff117c",
+86
+]
+]
+},
+"gut_fill": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"gut_wallfill": {
+"w": 128,
+"h": 128,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"gut_lip": {
+"w": 256,
+"h": 14,
+"layer": "lip",
+"tile": "x",
+"parallax": 1,
+"anchor": "floor",
+"n": true
+},
+"gut_plat": {
+"w": 96,
+"h": 12,
+"layer": "plat",
+"tile": "x",
+"parallax": 1,
+"anchor": "floor",
+"n": true
+},
+"gut_fg2": {
+"w": 512,
+"h": 113,
+"layer": "fg",
+"parallax": 1.35,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"gut_lamp": {
+"w": 39,
+"h": 150,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+19,
+31,
+"#0bffd5",
+230
+]
+]
+},
+"gut_walllamp": {
+"w": 13,
+"h": 30,
+"layer": "prop",
+"anchor": "wall",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+5,
+17,
+"#ff4d14",
+50
+]
+]
+},
+"gut_dumpster": {
+"w": 66,
+"h": 71,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_van": {
+"w": 152,
+"h": 67,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_van2": {
+"w": 146,
+"h": 69,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_barrel": {
+"w": 18,
+"h": 29,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_firebarrel": {
+"w": 25,
+"h": 50,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+12,
+11,
+"#ffa11f",
+206
+]
+]
+},
+"gut_crate": {
+"w": 26,
+"h": 26,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_fireescape": {
+"w": 112,
+"h": 236,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_vent": {
+"w": 62,
+"h": 76,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_watertower": {
+"w": 81,
+"h": 190,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_neon": {
+"w": 33,
+"h": 58,
+"layer": "prop",
+"anchor": "wall",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+18,
+27,
+"#ff76d6",
+230
+]
+]
+},
+"gut_neon2": {
+"w": 51,
+"h": 46,
+"layer": "prop",
+"anchor": "wall",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+28,
+20,
+"#ff746a",
+216
+]
+]
+},
+"gut_door": {
+"w": 38,
+"h": 72,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_shutter": {
+"w": 100,
+"h": 95,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_tyres": {
+"w": 34,
+"h": 28,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_trash": {
+"w": 58,
+"h": 29,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_fence": {
+"w": 170,
+"h": 68,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"gut_phone": {
+"w": 35,
+"h": 84,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+16,
+9,
+"#c7fffa",
+205
+]
+]
+},
+"gut_barrier": {
+"w": 66,
+"h": 40,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"sla_sky": {
+"w": 640,
+"h": 267,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"sla_sky2": {
+"w": 640,
+"h": 261,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"sla_wall1": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"sla_wall2": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+428,
+161,
+"#ff530b",
+72
+],
+[
+159,
+166,
+"#ff4e09",
+58
+],
+[
+332,
+160,
+"#ff4507",
+53
+],
+[
+490,
+157,
+"#ff4805",
+50
+],
+[
+57,
+163,
+"#ff4a06",
+50
+],
+[
+277,
+152,
+"#ff6211",
+50
+]
+]
+},
+"sla_wall3": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"sla_wall4": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"sla_wall5": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+261,
+112,
+"#ff792e",
+50
+],
+[
+174,
+123,
+"#ff9c3e",
+50
+],
+[
+227,
+123,
+"#ffa13f",
+50
+],
+[
+474,
+133,
+"#ff963f",
+50
+],
+[
+71,
+156,
+"#ff953a",
+50
+],
+[
+255,
+78,
+"#ff9437",
+50
+]
+]
+},
+"sla_wall6": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"sla_fill": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"sla_fill2": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"sla_wallfill": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"sla_lip": {
+"w": 256,
+"h": 14,
+"layer": "lip",
+"tile": "x",
+"parallax": 1,
+"anchor": "floor",
+"n": true
+},
+"sla_plat": {
+"w": 96,
+"h": 12,
+"layer": "plat",
+"tile": "x",
+"parallax": 1,
+"anchor": "floor",
+"n": true
+},
+"sla_fg1": {
+"w": 512,
+"h": 176,
+"layer": "fg",
+"parallax": 1.35,
+"tile": "x",
+"anchor": "ceil",
+"n": false
+},
+"sla_fg2": {
+"w": 512,
+"h": 105,
+"layer": "fg",
+"parallax": 1.35,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"sla_far": {
+"w": 1024,
+"h": 287,
+"layer": "far",
+"parallax": 0.3,
+"tile": "x",
+"anchor": "floor",
+"n": false,
+"emit": true
+},
+"sla_lamp": {
+"w": 69,
+"h": 96,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+33,
+82,
+"#fffae7",
+230
+]
+]
+},
+"sla_carcass": {
+"w": 24,
+"h": 112,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true
+},
+"sla_carcass2": {
+"w": 37,
+"h": 104,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true
+},
+"sla_pigs": {
+"w": 124,
+"h": 87,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true
+},
+"sla_vat": {
+"w": 47,
+"h": 94,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"sla_hook": {
+"w": 21,
+"h": 110,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true
+},
+"sla_conveyor": {
+"w": 128,
+"h": 40,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"sla_saw": {
+"w": 50,
+"h": 84,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"sla_grinder": {
+"w": 51,
+"h": 78,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"sla_barrel": {
+"w": 22,
+"h": 30,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"sla_crate": {
+"w": 22,
+"h": 32,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"sla_meatpile": {
+"w": 52,
+"h": 17,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"sla_table": {
+"w": 64,
+"h": 50,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"sla_door": {
+"w": 39,
+"h": 78,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"sla_chute": {
+"w": 29,
+"h": 140,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true
+},
+"sla_cage": {
+"w": 70,
+"h": 43,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_sky": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"corn_sky2": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"corn_far": {
+"w": 1024,
+"h": 139,
+"layer": "far",
+"parallax": 0.3,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"corn_mid": {
+"w": 1024,
+"h": 184,
+"layer": "mid",
+"parallax": 0.6,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"corn_wall1": {
+"w": 768,
+"h": 126,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"anchor": "floor",
+"n": true
+},
+"corn_wall2": {
+"w": 768,
+"h": 103,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"anchor": "floor",
+"n": true
+},
+"corn_wall5": {
+"w": 768,
+"h": 109,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"anchor": "floor",
+"n": true
+},
+"corn_wall3": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+286,
+227,
+"#eef7ff",
+230
+]
+]
+},
+"corn_wall4": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"corn_fill": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"corn_wallfill": {
+"w": 128,
+"h": 128,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"corn_lip": {
+"w": 256,
+"h": 14,
+"layer": "lip",
+"tile": "x",
+"parallax": 1,
+"anchor": "floor",
+"n": true
+},
+"corn_plat": {
+"w": 96,
+"h": 12,
+"layer": "plat",
+"tile": "x",
+"parallax": 1,
+"anchor": "floor",
+"n": true
+},
+"corn_fg1": {
+"w": 512,
+"h": 186,
+"layer": "fg",
+"parallax": 1.35,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"corn_fg2": {
+"w": 640,
+"h": 129,
+"layer": "fg",
+"parallax": 1.35,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"corn_lamp": {
+"w": 40,
+"h": 132,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+10,
+44,
+"#fffa21",
+169
+]
+]
+},
+"corn_cross": {
+"w": 72,
+"h": 104,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_crowpost": {
+"w": 81,
+"h": 96,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_tractor": {
+"w": 78,
+"h": 75,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_haybale": {
+"w": 54,
+"h": 36,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_barndoor": {
+"w": 91,
+"h": 118,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_tree": {
+"w": 247,
+"h": 250,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_windmill": {
+"w": 115,
+"h": 236,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_barrel": {
+"w": 23,
+"h": 29,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_crate": {
+"w": 40,
+"h": 32,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_totem": {
+"w": 61,
+"h": 112,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+32,
+58,
+"#fff9e0",
+68
+]
+]
+},
+"corn_well": {
+"w": 60,
+"h": 78,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_cart": {
+"w": 84,
+"h": 36,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_mailbox": {
+"w": 13,
+"h": 52,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"corn_grave": {
+"w": 84,
+"h": 31,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cel_sky": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"cel_sky2": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"cel_far": {
+"w": 1024,
+"h": 247,
+"layer": "far",
+"parallax": 0.3,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"cel_far2": {
+"w": 1024,
+"h": 281,
+"layer": "far",
+"parallax": 0.3,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"cel_mid": {
+"w": 1024,
+"h": 238,
+"layer": "mid",
+"parallax": 0.6,
+"tile": "x",
+"anchor": "floor",
+"n": false,
+"emit": true
+},
+"cel_mid2": {
+"w": 1024,
+"h": 188,
+"layer": "mid",
+"parallax": 0.6,
+"tile": "x",
+"anchor": "floor",
+"n": false,
+"emit": true
+},
+"cel_wall1": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"cel_wall2": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"cel_wall3": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"cel_wall4": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+324,
+230,
+"#7aff62",
+95
+],
+[
+395,
+206,
+"#7bff7c",
+58
+],
+[
+66,
+231,
+"#79ff6c",
+54
+],
+[
+267,
+278,
+"#7cff7c",
+50
+],
+[
+326,
+281,
+"#77ff7b",
+50
+],
+[
+182,
+174,
+"#79ff87",
+50
+]
+]
+},
+"cel_wall5": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"cel_wall6": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"cel_face": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"cel_fill": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"cel_fill2": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"cel_wallfill": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"cel_lip": {
+"w": 256,
+"h": 14,
+"layer": "lip",
+"tile": "x",
+"parallax": 1,
+"anchor": "floor",
+"n": true
+},
+"cel_plat": {
+"w": 96,
+"h": 12,
+"layer": "plat",
+"tile": "x",
+"parallax": 1,
+"anchor": "floor",
+"n": true
+},
+"cel_fg1": {
+"w": 512,
+"h": 134,
+"layer": "fg",
+"parallax": 1.35,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"cel_fg2": {
+"w": 512,
+"h": 161,
+"layer": "fg",
+"parallax": 1.35,
+"tile": "x",
+"anchor": "ceil",
+"n": false
+},
+"cel_lamp": {
+"w": 28,
+"h": 74,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+13,
+44,
+"#6aff2d",
+230
+]
+]
+},
+"cel_fungus": {
+"w": 56,
+"h": 35,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+27,
+11,
+"#2dff8e",
+230
+]
+]
+},
+"cel_fungus2": {
+"w": 25,
+"h": 46,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+12,
+13,
+"#0eff58",
+230
+]
+]
+},
+"cel_minecart": {
+"w": 68,
+"h": 42,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cel_support": {
+"w": 150,
+"h": 117,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cel_ribs": {
+"w": 132,
+"h": 118,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cel_roots": {
+"w": 49,
+"h": 124,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true
+},
+"cel_bones": {
+"w": 66,
+"h": 27,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cel_stalag": {
+"w": 70,
+"h": 76,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cel_barrel": {
+"w": 23,
+"h": 29,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cel_crate": {
+"w": 40,
+"h": 24,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cel_boil": {
+"w": 17,
+"h": 42,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+7,
+29,
+"#9aff46",
+67
+]
+]
+},
+"cel_brazier": {
+"w": 34,
+"h": 66,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+17,
+21,
+"#ffb749",
+134
+]
+]
+},
+"cel_burningx": {
+"w": 89,
+"h": 96,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+46,
+46,
+"#ff8910",
+230
+]
+]
+},
+"cel_totem": {
+"w": 50,
+"h": 128,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cel_chainstone": {
+"w": 92,
+"h": 56,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cel_rootwall": {
+"w": 58,
+"h": 128,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+30,
+77,
+"#aaff69",
+88
+]
+]
+},
+"arena_wall1": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+257,
+235,
+"#ffa941",
+148
+],
+[
+299,
+191,
+"#ff9742",
+50
+],
+[
+182,
+210,
+"#ff8d33",
+50
+],
+[
+195,
+255,
+"#ffa145",
+50
+],
+[
+191,
+156,
+"#ff9e25",
+50
+]
+]
+},
+"arena_wall2": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+302,
+266,
+"#ff943d",
+78
+],
+[
+167,
+266,
+"#ff8832",
+73
+],
+[
+402,
+267,
+"#ff8e37",
+69
+],
+[
+63,
+266,
+"#ff8e35",
+69
+],
+[
+475,
+266,
+"#ff8c37",
+64
+],
+[
+238,
+266,
+"#ff9544",
+50
+]
+]
+},
+"arena_wall3": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+258,
+276,
+"#ff8c10",
+230
+]
+]
+},
+"sla_mid": {
+"w": 1024,
+"h": 236,
+"layer": "mid",
+"parallax": 0.6,
+"tile": "x",
+"anchor": "floor",
+"n": false
+}
+}

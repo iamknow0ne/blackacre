@@ -1,0 +1,8 @@
+exec(open('jobs.py').read().split('# ---- GUT')[0])
+W2=WALL.replace('evenly lit','wide shot from afar, evenly lit')
+a('gut','wall1n',1024,576,W2+"large old brown brick tenement facade, four floors of many small windows, some lit teal some boarded up, drain pipes, cables, stains",(1,2))
+a('gut','wall4n',1024,576,W2+"industrial brick warehouse facade, rows of small multi-pane factory windows, some broken, small metal doors, pipes, vents, dark grey",(1,2))
+a('sla','wallfill',768,768,TEX+"dark rusty corrugated metal sheet wall, grime, streaks",(1,))
+a('corn','wallfill',768,768,TEX+"old dark weathered vertical wooden barn planks wall, nails",(1,))
+a('cel','wallfill',768,768,TEX+"dark cave rock face, cracks, thin roots, very dark",(1,))
+json.dump(sum(J.values(),[]),open('extra1.json','w'))

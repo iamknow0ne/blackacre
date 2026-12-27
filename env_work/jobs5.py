@@ -1,0 +1,5 @@
+exec(open('jobs.py').read().split('# ---- GUT')[0])
+a('cel','w2',1024,576,WALL+"flat view of an old mine wall, grey rock face behind vertical wooden props and horizontal planks, rusty pipes, cables, dim, no perspective, no tunnel",(1,2,3))
+a('cel','rock',768,768,TEX+"rough dark grey cave rock surface, jagged angular stone facets, natural, chaotic, no bricks",(1,2,3))
+a('cel','w4',1024,576,WALL+"rough dark cave rock wall, jagged stone, hanging thin roots, patches of glowing green fungus, no perspective",(1,2))
+json.dump(sum(J.values(),[]),open('extra4.json','w'))
