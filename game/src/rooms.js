@@ -17,7 +17,7 @@ class B {
   beam(x, y, w, h, c, a = .3, sl = .25) { this.beams.push({ x, y, w, h, c, a, sl }); return this; }
 }
 const room = (id, z, wx, wy, w, h, o, f) => { const b = new B(id, z, wx, wy, w, h, o); f(b); rooms[id] = b; list.push(b); };
-const TEAL = '#3fe0c0', RED = '#ff3028', SOD = '#ff9a40', MAG = '#ff38c0', BLU = '#5a7cff', WHT = '#dfe8ff', FIRE = '#ff7a22', GRN = '#54ff5e', GOLD = '#ffd070', FOG = '#aab4b8';
+const TEAL = '#3fe0c0', RED = '#ff3028', SOD = '#ff9a40', MAG = '#ff38c0', BLU = '#5a7cff', WHT = '#dfe8ff', FIRE = '#ff7a22', GRN = '#54ff5e', GOLD = '#ffd070', FOG = '#aab4b8', MOON = '#8fb4ff', AMB = '#ffb45a', AQUA = '#4fc4ff', VIO = '#9a5cff';
 // ============================ THE GUTTERS ============================
 room('g1', 'gut', 0, 0, 74, 17, { name: 'n_g1' }, b => {
   b.floor(14); b.solid(0, 0, 3, 14); b.air(34, 14, 4, 2); b.spike(34, 15, 4); b.solid(20, 12, 5, 2); b.solid(50, 11, 9, 3).plat(46, 12, 4);
@@ -48,6 +48,7 @@ room('g4', 'gut', 188, 19, 34, 34, { name: 'n_g4', safe: 0 }, b => {
   b.wall(0, 0, 34, 31, 3); b.p('gut_neon2', 24, 8, { wall: 1 }).p('gut_lamp', 5, 31).p('gut_window', 10, 11, { wall: 1 }).p('gut_brazier', 14, 31).p('gut_fireescape', 11, 28, { wall: 1 }).p('gut_dumpster', 20.5, 31).p('gut_ropes', 27, 14);
   b.l(24, 8, MAG, 190).l(10, 11, TEAL, 100).l(28, 27, RED, 60);
   b.e('phone', 8, 31, { n: 1 }).e('penny', 17, 31).e('gunner', 21, 25).e('hound', 28, 22).e('thug', 22, 14).e('coin', 30, 21, { v: 20 }).e('tip', 24, 31, { t: 'tip_low' });
+  b.e('charm', 10, 17, { a: 'rosary' });
 });
 room('g5', 'gut', 222, 19, 42, 17, { name: 'n_g5', boss: 'dolly' }, b => {
   b.shell(1, 2).floor(14); b.exitL(10); b.plat(8, 9, 6).plat(28, 9, 6);
@@ -81,6 +82,7 @@ room('s2', 'sla', 294, 19, 34, 51, { name: 'n_s2' }, b => {
   b.wall(0, 0, 34, 48, 2); b.p('sla_hooks', 10, 2, { ceil: 1 }).p('sla_carcass', 20, 2, { ceil: 1 }).p('sla_hanglamp', 28, 2, { ceil: 1 }).p('sla_pipe', 6, 28, { wall: 1 }).p('sla_vat', 12, 48, { back: 1 }).p('sla_fan', 17, 10, { wall: 1 }).p('sla_fan', 9, 38, { wall: 1 }).p('sla_bin', 26, 48);
   b.l(28, 4, WHT, 170).l(17, 10, SOD, 150).l(9, 38, SOD, 150).l(28, 43, RED, 160).l(6, 26, WHT, 110, { flick: .2 }); b.beam(6, 6, 8, 25, SOD, .16, .2);
   b.e('butcher', 26, 14).e('thug', 27, 25).e('gunner', 8, 19).e('hog', 20, 48).e('coin', 4, 36, { v: 25 }).e('barrel', 10, 31).e('gunner', 27, 38);
+  b.e('charm', 7, 19, { a: 'twine' });
 });
 room('s3', 'sla', 328, 19, 36, 17, { name: 'n_s3' }, b => {
   b.shell(2, 2).floor(14).exitL(10).exitR(10, 4, 5).crack(32, 10, 3, 4); b.solid(14, 12, 8, 2);
@@ -111,6 +113,7 @@ room('s7', 'sla', 450, 19, 30, 51, { name: 'n_s7' }, b => {
   b.wall(0, 0, 30, 48, 2); b.p('sla_fan', 15, 12, { wall: 1 }).p('sla_fan', 15, 32, { wall: 1 }).p('sla_hooks', 14, 2, { ceil: 1 }).p('sla_pipe', 24, 38, { wall: 1 }).p('sla_bin', 24, 48); b.l(15, 12, SOD, 180).l(15, 32, SOD, 180).l(8, 44, RED, 140).l(5, 8, WHT, 130); b.beam(10, 0, 9, 44, SOD, .15, 0);
   b.e('ring', 14, 42).e('ring', 17, 36).e('ring', 13, 29).e('ring', 14, 22).e('ring', 15, 16).e('ring', 12, 11).e('tip', 8, 48, { t: 'tip_hook' }).e('gunner', 5, 34).e('butcher', 24, 27).e('thug', 5, 21).e('coin', 25, 40, { v: 30 });
   b.e('arm', 23, 41, { a: 'f' });
+  b.e('charm', 3, 34, { a: 'horn' });
 });
 // ============================ BLACK ACRE ============================
 room('c1', 'corn', -60, 36, 90, 17, { name: 'n_c1' }, b => {
@@ -129,7 +132,9 @@ room('c2', 'corn', -100, 2, 40, 51, { name: 'n_c2' }, b => {
 room('c3', 'corn', -150, 36, 50, 17, { name: 'n_c3' }, b => {
   b.shell(1, 2).floor(14).exitR(10); b.solid(20, 11, 10, 3).plat(8, 9, 8).plat(33, 9, 7); b.solid(2, 12, 4, 2);
   b.wall(0, 0, 50, 14, 1); b.p('corn_barndoor', 44, 14, { wall: 1 }).p('corn_hay', 14, 14).p('corn_hay', 36, 14).p('corn_lantern', 23, 11).p('corn_hay', 38, 14, { back: 1 }).p('corn_skulls', 25, 5, { wall: 1 }).p('corn_tractor', 12, 14, { back: 1 }); b.l(23, 8, GOLD, 170, { flick: .2 }).l(44, 8, FOG, 150).l(8, 5, SOD, 130); b.beam(28, 0, 6, 14, FOG, .25, .3).beam(6, 0, 5, 14, FOG, .2, .3);
+  b.crack(0, 8, 2, 4);
   b.e('relic', 25, 11, { a: 'spurs' }).e('ambush', 25, 11, { need: 'spurs', ks: ['scarecrow', 'scarecrow', 'butcher', 'crow'], at: [[16, 14], [34, 14], [10, 14], [25, 4]] }).e('ammo', 11, 8, { n: 1 });
+  b.e('charm', 36, 9, { a: 'veil' }).e('tip', 4, 12, { t: 'tip_crack' });
 });
 room('c4', 'corn', -146, 2, 46, 17, { name: 'n_c4', boss: 'oldnail' }, b => {
   b.floor(14).solid(0, 0, 2, 17).exitR(10); b.solid(44, 0, 2, 10); b.plat(8, 9, 6).plat(31, 9, 6);
@@ -142,16 +147,58 @@ room('c5', 'corn', -60, 2, 36, 17, { name: 'n_c5' }, b => {
   b.e('crow', 14, 6).e('crow', 23, 5).e('scarecrow', 17, 14).e('heart', 31, 14, { n: 2 });
   b.e('arm', 27, 14, { a: 'l' });
 });
+// ============================ SAINT ORLA'S ============================
+room('h1', 'cha', -234, 36, 84, 17, { name: 'n_h1', water: 13.25, wn: [5] }, b => {
+  b.floor(14).solid(0, 0, 2, 10).solid(82, 0, 2, 17).air(82, 8, 2, 4).solid(75, 12, 7, 5).solid(71, 13, 4, 4); b.plat(45, 11, 5).plat(38, 8, 5).plat(30, 10, 5); b.solid(54, 12, 6, 2);
+  b.wall(0, 0, 20, 14, 1); b.p('cha_gate', 65, 14, { back: 1 }).p('cha_lamp', 79.5, 12).p('cha_grave2', 72.5, 13).p('cha_grave1', 60.5, 14).p('cha_angel', 57, 12, { back: 1 }).p('cha_boat', 49, 14.3, { back: 1 }).p('cha_grave1', 42, 14).p('cha_grave2', 36, 14).p('cha_angel2', 31, 14, { back: 1 }).p('cha_lamp', 23, 14).p('cha_coffin', 26, 14).p('cha_lilies', 33.5, 13.9).p('cha_lilies', 52, 13.9).p('cha_saint', 13, 14).p('cha_grave1', 69, 14);
+  b.l(50, 3, MOON, 300, { sh: 0, i: 1.35 }).l(30, 4, MOON, 260, { sh: 0, i: 1.2 }).l(68, 4, MOON, 260, { sh: 0, i: 1.2 });
+  b.e('phone', 77, 12, { n: 8 }).e('drowned', 61, 14).e('cherub', 52, 6).e('drowned', 40, 14).e('charm', 40, 8, { a: 'dice' }).e('cherub', 30, 5).e('mourner', 20, 14).e('crate', 63, 14).e('barrel', 28, 14).e('drowned', 12, 14).e('coin', 32, 10, { v: 25 });
+});
+room('h2', 'cha', -294, 19, 60, 34, { name: 'n_h2', water: 30.3, wn: [1, 3, 8, 2] }, b => {
+  b.shell(2, 2).floor(31).exitR(27).exitL(27).exitL(8).exitR(10); b.air(27, 31, 5, 3); b.solid(50, 14, 10, 2).solid(0, 12, 10, 2);
+  b.plat(44, 27, 6).plat(36, 24, 6).plat(45, 21, 6).plat(38, 18, 5).plat(45, 16, 4).plat(27, 21, 6).plat(18, 18, 6).plat(11, 15, 5).plat(12, 27, 6).plat(20, 24, 6);
+  b.wall(0, 0, 60, 31, 1); b.p('cha_chandelier', 15, 2, { ceil: 1 }).p('cha_chandelier2', 30, 2, { ceil: 1 }).p('cha_chandelier', 45, 2, { ceil: 1 }).p('cha_altar', 9, 31, { back: 1 }).p('cha_pew', 18, 31).p('cha_pew', 23, 31, { back: 1 }).p('cha_pew', 37, 31).p('cha_pew', 43, 31).p('cha_candles', 34, 31).p('cha_candles2', 14, 31).p('cha_column', 54, 31, { back: 1 }).p('cha_column', 4.5, 31, { back: 1 }).p('cha_candles', 55, 14).p('cha_candles2', 5, 12).p('cha_confession', 49, 31, { back: 1 }).p('cha_nets', 34, 18, { ceil: 1 }).p('cha_lilies', 29.5, 31);
+  b.beam(6, 2, 6, 28, VIO, .20, .22).beam(22, 2, 7, 29, AQUA, .20, .22).beam(40, 2, 6, 28, MAG, .16, .22).l(20, 8, VIO, 150, { sh: 0 }).l(40, 8, AQUA, 150, { sh: 0 }).l(29.5, 33, AQUA, 110);
+  b.e('mourner', 19, 31).e('mourner', 40, 31).e('cherub', 30, 12).e('cherub', 47, 8).e('drowned', 45, 31).e('tip', 25, 31, { t: 'tip_deep' }).e('coin', 29, 20, { v: 25 }).e('crate', 52, 31).e('crate', 6, 31).e('mourner', 20, 18);
+});
+room('h3', 'cha', -324, 2, 30, 51, { name: 'n_h3', wn: [3, 5, 2] }, b => {
+  b.shell(2, 2).floor(48).exitR(44).exitR(25); b.solid(20, 29, 10, 2).solid(2, 23, 6, 2).solid(20, 17, 8, 2).solid(2, 11, 10, 2); b.plat(8, 45, 6).plat(15, 42, 6).plat(6, 39, 6).plat(13, 36, 5).plat(18, 33, 5).plat(12, 26, 6).plat(11, 20, 6).plat(11, 14, 6);
+  b.wall(0, 0, 30, 48, 1); b.p('cha_bell', 16, 2, { ceil: 1 }).p('cha_bell2', 23, 2, { ceil: 1 }).p('cha_bell2', 9, 25, { ceil: 1 }).p('cha_candles', 5, 48).p('cha_candles2', 24, 17).p('cha_candles', 5, 23).p('cha_saint', 24, 29).p('cha_organ', 13, 48, { back: 1 }).p('cha_candles', 10.5, 11).p('cha_coffin', 22, 48);
+  b.l(16, 8, MOON, 190).l(15, 30, VIO, 140, { sh: 0 }).beam(12, 2, 8, 44, MOON, .16, .1).l(5, 8, GOLD, 90);
+  b.e('cherub', 14, 38).e('mourner', 24, 17).e('cherub', 16, 22).e('relic', 6, 11, { a: 'bell' }).e('ambush', 6, 11, { need: 'bell', ks: ['cherub', 'mourner', 'cherub'], at: [[16, 8], [10, 11], [22, 9]] }).e('coin', 25, 48, { v: 30 }).e('crate', 26, 48).e('barrel', 25, 29);
+});
+room('h4', 'cha', -234, 19, 40, 17, { name: 'n_h4', wn: [4, 2] }, b => {
+  b.shell(1, 2).floor(14).exitL(10); b.solid(28, 12, 10, 2); b.wall(0, 0, 40, 14, 1); b.p('cha_chandelier', 12, 1, { ceil: 1 }).p('cha_chandelier2', 26, 1, { ceil: 1 }).p('cha_organ', 13, 14, { back: 1 }).p('cha_candles', 20, 14).p('cha_candles', 29, 12).p('cha_confession', 6, 14, { back: 1 }).p('cha_saint', 36, 12); b.l(33, 7, GOLD, 130);
+  b.e('book', 23, 14, { t: 'book_name', fl: 'name' }).e('charm', 33, 12, { a: 'obol' }).e('mourner', 17, 14).e('mourner', 30, 12).e('heart', 36, 12, { n: 4 }).e('crate', 9, 14);
+});
+room('h5', 'cha', -294, 53, 60, 34, { name: 'n_h5', water: -4, am: 1.7, wn: [6, 7], wc: [.13, .38, .52] }, b => {
+  b.shell(2, 2).floor(31).exitL(27); b.air(27, 0, 5, 2); b.solid(12, 9, 12, 3).solid(37, 11, 13, 3).solid(20, 19, 16, 2).solid(2, 17, 9, 2).solid(46, 21, 12, 2).solid(27, 25, 4, 6).solid(12, 27, 5, 4).solid(42, 28, 6, 3);
+  b.wall(0, 0, 60, 31, 1); b.p('cha_weed2', 6, 31).p('cha_weed', 10, 31).p('cha_weed', 20, 31).p('cha_weed2', 24, 31).p('cha_weed2', 35, 31).p('cha_weed', 39, 31).p('cha_weed2', 52, 31).p('cha_weed', 15, 9).p('cha_weed', 47, 11).p('cha_weed', 5, 17).p('cha_tomb', 28, 19).p('cha_tomb', 42, 11).p('cha_coffin', 18, 9).p('cha_angel2', 33, 31, { back: 1 }).p('cha_column', 50, 31, { back: 1 }).p('cha_boat', 53, 21).p('cha_grave2', 9, 17).p('cha_nets', 30, 21, { ceil: 1 }).p('cha_column', 22, 31, { back: 1 });
+  b.l(29.5, 3, MOON, 210).l(8, 28, AQUA, 170).l(28, 15, AQUA, 150).l(44, 8, GRN, 130).l(52, 18, AQUA, 150).l(37, 28, AQUA, 170).l(16, 22, VIO, 130).beam(25, 0, 8, 30, MOON, .3, 0).beam(40, 0, 5, 26, AQUA, .14, .2);
+  b.e('drowned', 24, 19).e('drowned', 38, 31).e('drowned', 20, 31).e('ammo', 55, 21, { n: 3 }).e('coin', 4, 17, { v: 40 }).e('coin', 45, 11, { v: 30 }).e('drowned', 50, 21).e('tip', 29, 8, { t: 'tip_swim' });
+});
+room('h6', 'cha', -340, 70, 46, 17, { name: 'n_h6', water: 9.5, wn: [7, 2, 6] }, b => {
+  b.shell(1, 2).floor(14).exitR(10).exitL(4); b.solid(0, 8, 13, 9).solid(13, 10, 5, 7).solid(26, 12, 5, 2);
+  b.wall(0, 0, 46, 14, 1); b.p('cha_candles2', 4, 8).p('cha_candles', 11, 8).p('cha_saint', 15.5, 10).p('cha_chandelier', 22, 1, { ceil: 1 }).p('cha_weed', 33, 14).p('cha_weed2', 40, 14).p('cha_weed', 22, 14).p('cha_lilies', 30, 9.8).p('cha_lilies', 38, 9.8).p('cha_tomb', 36, 14, { back: 1 }); b.l(28, 5, AQUA, 170).l(38, 12, AQUA, 130).l(7, 4, GOLD, 120);
+  b.e('phone', 7, 8, { n: 9 }).e('drowned', 35, 14).e('cherub', 30, 4).e('coin', 28, 12, { v: 20 });
+});
+room('h7', 'cha', -384, 64, 44, 17, { name: 'n_h7', boss: 'mother', water: 13.5, wmax: 8, wn: [8, 1, 8, 4] }, b => {
+  b.shell(1, 2).floor(14).exitR(10); b.plat(7, 9, 6).plat(31, 9, 6); b.wall(0, 0, 44, 14, 1); b.p('cha_altar', 22, 14, { back: 1 }).p('cha_candles', 14, 14).p('cha_candles', 30, 14).p('cha_column', 5, 14, { back: 1 }).p('cha_column', 39, 14, { back: 1 }).p('cha_chandelier', 12, 1, { ceil: 1 }).p('cha_chandelier', 32, 1, { ceil: 1 }).p('cha_lilies', 10, 13.9).p('cha_lilies', 35, 13.9);
+  b.l(22, 5, VIO, 240, { sh: 0, i: .6 }).l(8, 7, AQUA, 190, { sh: 0, i: .7 }).l(36, 7, AQUA, 190, { sh: 0, i: .7 }).beam(17, 0, 10, 14, MOON, .22, 0);
+  b.e('boss', 15, 14, { b: 'mother' }).e('charm', 22, 14, { a: 'clapper', boss: 'mother' }).e('slot', 26, 14, { boss: 'mother' });
+});
 // ============================ THE ROOT CELLAR ============================
 room('k1', 'cel', -100, 53, 40, 34, { name: 'n_k1' }, b => {
   b.shell(2, 2).floor(31); b.air(18, 0, 4, 4); b.exitR(27); b.solid(2, 2, 12, 8).solid(26, 2, 12, 6).solid(2, 10, 6, 5).plat(16, 11, 8).solid(26, 15, 12, 3).plat(17, 19, 6).solid(2, 20, 10, 3).plat(14, 25, 6).plat(24, 28, 5);
   b.wall(0, 0, 40, 31, 1); b.p('cel_roots', 9, 10, { ceil: 1 }).p('cel_roots', 30, 8, { ceil: 1 }).p('cel_fungus', 33, 15).p('cel_fungus', 6, 20).p('cel_support', 27, 31, { back: 1 }).p('cel_ribs', 10, 31, { back: 1 }).p('cel_lantern', 34, 31); b.l(33, 13, GRN, 140).l(6, 18, GRN, 130).l(34, 28, GOLD, 130, { flick: .2 }).l(20, 2, FOG, 170); b.beam(17, 0, 6, 28, FOG, .3, 0);
   b.e('phone', 31, 31, { n: 6 }).e('rotter', 33, 15).e('spitter', 7, 20).e('rotter', 12, 31).e('coin', 4, 9, { v: 0 });
+  b.e('charm', 30, 15, { a: 'thorn' });
 });
 room('k2', 'cel', -60, 70, 80, 17, { name: 'n_k2' }, b => {
   b.shell(2, 2).floor(14).exitL(10).exitR(10); b.air(16, 14, 9, 2).spike(16, 15, 9); b.solid(32, 11, 9, 3); b.air(48, 14, 10, 2).spike(48, 15, 10).solid(52, 12, 2, 4); b.solid(66, 10, 6, 4); b.solid(28, 2, 8, 3).solid(60, 2, 12, 3);
   b.wall(0, 0, 80, 14, 2); b.p('cel_cart', 9, 14, { back: 1 }).p('cel_ribs', 36, 11, { back: 1 }).p('cel_fungus', 28, 14).p('cel_roots', 32, 5, { ceil: 1 }).p('cel_support', 44, 14, { back: 1 }).p('cel_fungus', 61, 14).p('cel_bones', 69, 10).p('cel_roots', 65, 5, { ceil: 1 }).p('cel_fungus', 76, 14).p('cel_support', 5, 14, { back: 1 }); b.l(28, 12, GRN, 130).l(61, 12, GRN, 130).l(20, 11, GRN, 120).l(53, 10, GRN, 120).l(76, 12, GRN, 110); b.beam(8, 2, 6, 12, SOD, .2, .2);
   b.e('rotter', 29, 14).e('spitter', 38, 11).e('rotter', 45, 14).e('spitter', 53, 12).e('rotter', 62, 14).e('spitter', 70, 10).e('coin', 40, 10, { v: 30 }).e('barrel', 43, 14).e('ammo', 6, 14, { n: 2, hid: 1 });
+  b.e('charm', 68, 10, { a: 'cylinder' });
 });
 room('k3', 'cel', 20, 53, 34, 51, { name: 'n_k3' }, b => {
   b.shell(2, 2).floor(48); b.air(13, 0, 4, 4); b.exitL(27).exitR(10).exitR(44, 4, 5).root(30, 44, 3, 4); b.solid(0, 31, 12, 3).solid(24, 14, 10, 2); b.solid(16, 26, 4, 2).solid(24, 22, 4, 2).solid(12, 19, 6, 2).plat(18, 16, 5).plat(4, 14, 6).plat(12, 9, 7).plat(19, 5, 4).plat(18, 35, 6).plat(8, 40, 6).plat(20, 44, 6);
@@ -165,6 +212,7 @@ room('k4', 'cel', 54, 53, 42, 17, { name: 'n_k4' }, b => {
 room('k5', 'cel', 54, 87, 62, 17, { name: 'n_k5' }, b => {
   b.shell(2, 2).floor(14).exitL(10).exitR(10); b.solid(16, 12, 10, 2).solid(20, 10, 6, 2); b.wall(0, 0, 62, 14, 3); b.p('cel_ribs', 12, 14, { back: 1 }).p('cel_ribs', 32, 14, { back: 1 }).p('cel_bones', 22, 10).p('cel_brazier', 40, 14).p('cel_brazier', 54, 14).p('cel_skulls', 47, 14, { back: 1 }).p('cel_roots', 28, 2, { ceil: 1 }).p('cel_xbeam', 58, 14, { back: 1 }).p('cel_stalag', 6, 14, { back: 1 }); b.l(40, 11, FIRE, 160, { flick: .25 }).l(54, 11, FIRE, 160, { flick: .25 }).l(10, 11, GRN, 120);
   b.e('spitter', 23, 10).e('rotter', 14, 14).e('butcher', 31, 14).e('phone', 47, 14, { n: 7 }).e('heart', 4, 14, { n: 3, hid: 1 });
+  b.e('charm', 21, 10, { a: 'blood' });
 });
 room('k6', 'arena', 116, 87, 56, 17, { name: 'n_k6', boss: 'harvest' }, b => {
   b.shell(1, 2).floor(14).exitL(10); b.plat(10, 9, 6).plat(40, 9, 6); b.wall(0, 0, 56, 14, 1); b.p('cel_xbeam', 14, 14, { back: 1 }).p('cel_xbeam', 28, 14, { back: 1 }).p('cel_xbeam', 42, 14, { back: 1 }).p('cel_skulls', 21, 14, { back: 1 }).p('cel_skulls', 35, 14, { back: 1 }).p('cel_chainstone', 50, 14); b.l(14, 8, FIRE, 190, { flick: .3 }).l(28, 8, FIRE, 190, { flick: .3 }).l(42, 8, FIRE, 190, { flick: .3 });

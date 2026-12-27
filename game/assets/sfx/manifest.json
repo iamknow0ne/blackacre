@@ -284,9 +284,10 @@
  },
  "glass": {
   "files": [
-   "glass.m4a"
+   "glass1.m4a",
+   "glass2.m4a"
   ],
-  "gain": 0.55,
+  "gain": 0.7,
   "loop": false
  },
  "thug_shout": {
@@ -617,6 +618,108 @@
    "ignite.m4a"
   ],
   "gain": 0.5,
+  "loop": false
+ },
+ "splash": {
+  "files": [
+   "splash1.m4a",
+   "splash2.m4a",
+   "splash3.m4a"
+  ],
+  "gain": 0.7,
+  "loop": false
+ },
+ "wade": {
+  "files": [
+   "wade1.m4a",
+   "wade2.m4a",
+   "wade3.m4a"
+  ],
+  "gain": 0.35,
+  "loop": false
+ },
+ "bubble": {
+  "files": [
+   "bubble1.m4a",
+   "bubble2.m4a"
+  ],
+  "gain": 0.5,
+  "loop": false
+ },
+ "underwater": {
+  "files": [
+   "underwater.m4a"
+  ],
+  "gain": 0.6,
+  "loop": true,
+  "loopStart": 0.12,
+  "loopEnd": 6.12
+ },
+ "lapping": {
+  "files": [
+   "lapping.m4a"
+  ],
+  "gain": 0.5,
+  "loop": true,
+  "loopStart": 0.12,
+  "loopEnd": 7.12
+ },
+ "bell_toll": {
+  "files": [
+   "bell_toll.m4a"
+  ],
+  "gain": 1.0,
+  "loop": false
+ },
+ "wail": {
+  "files": [
+   "wail1.m4a",
+   "wail2.m4a"
+  ],
+  "gain": 0.75,
+  "loop": false
+ },
+ "cherub_sing": {
+  "files": [
+   "cherub_sing.m4a"
+  ],
+  "gain": 0.55,
+  "loop": false
+ },
+ "gurgle": {
+  "files": [
+   "gurgle1.m4a",
+   "gurgle2.m4a"
+  ],
+  "gain": 0.7,
+  "loop": false
+ },
+ "censer": {
+  "files": [
+   "censer.m4a"
+  ],
+  "gain": 0.6,
+  "loop": false
+ },
+ "boss_roar_mother": {
+  "files": [
+   "boss_roar_mother.m4a"
+  ],
+  "gain": 0.95,
+  "loop": false
+ },
+ "flood": {
+  "files": [
+   "flood.m4a"
+  ],
+  "gain": 0.9,
+  "loop": false
+ },
+ "charm": {
+  "files": [
+   "charm.m4a"
+  ],
+  "gain": 0.6,
   "loop": false
  }
 }

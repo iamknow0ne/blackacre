@@ -15,7 +15,7 @@ for f in glob.glob(A+'spr/*.json'):
     if i=='manifest':continue
     P['spr'][i]=json.load(open(f))
     for s in('','_n'):shutil.copy(A+f'spr/{i}{s}.png',O+'assets/spr/')
-for z in('gut','sla','corn','cel','arena'):
+for z in('gut','sla','corn','cel','arena','cha'):
     for s in('','_n'):
         its=[]
         for k in man:

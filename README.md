@@ -32,6 +32,15 @@ Up + blade launches, down + blade in the air plunges and bounces. The blade can 
 | Dynamite | the gutters | bounces, then a big blast |
 | Party line | Mr. Penny, 140 teeth | lightning that jumps between bodies |
 
+## Saint Orla's
+An optional zone past the harvest barn: a cracked wall on the west side opens onto a drowned church. Deep water keeps you afloat until you find the diver's boots in the belfry; with them you can walk and swim under it. Mother Brine waits at the font.
+
+## Keepsakes
+Twelve small things that change how you play (pause menu, Keepsakes). Two can be worn at first; there are two more pockets to find. Hints for the missing ones are in the menu.
+
+## After the credits
+The save stays. Any pay phone offers **Old debts** (fight a beaten boss again, with your best time), and the title screen offers **New game +** (keep everything, harder county).
+
 ## How it is made
 - `game/` the game: plain JavaScript and WebGL2, no framework, no build step.
 - `bake/` characters. Each one is a 3D body made of distance fields, animated in C++ and baked to pixel sprites with normal maps. `cd bake && ./mk.sh hero`.

@@ -1787,5 +1787,608 @@
 "tile": "xy",
 "parallax": 1,
 "n": true
+},
+"cha_sky": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"cha_sky2": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"cha_far": {
+"w": 1024,
+"h": 248,
+"layer": "far",
+"parallax": 0.3,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"cha_far2": {
+"w": 1024,
+"h": 315,
+"layer": "far",
+"parallax": 0.3,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"cha_mid": {
+"w": 1024,
+"h": 198,
+"layer": "mid",
+"parallax": 0.6,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"cha_mid2": {
+"w": 1024,
+"h": 151,
+"layer": "mid",
+"parallax": 0.6,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"cha_wall1": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+255,
+140,
+"#22f3ff",
+228
+],
+[
+92,
+137,
+"#f215ff",
+224
+],
+[
+419,
+139,
+"#551cff",
+218
+],
+[
+407,
+281,
+"#5930ff",
+50
+],
+[
+90,
+281,
+"#de27ff",
+50
+]
+]
+},
+"cha_wall2": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+245,
+206,
+"#ffe27a",
+50
+],
+[
+357,
+163,
+"#ffe888",
+50
+],
+[
+459,
+163,
+"#ffe47f",
+50
+],
+[
+345,
+205,
+"#ffe37d",
+50
+],
+[
+46,
+206,
+"#ffe27b",
+50
+],
+[
+149,
+162,
+"#ffe47f",
+50
+]
+]
+},
+"cha_wall3": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": []
+},
+"cha_wall4": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+239,
+169,
+"#ffef70",
+50
+]
+]
+},
+"cha_wall5": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+256,
+147,
+"#ff0a0b",
+169
+]
+]
+},
+"cha_wall6": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"cha_wall7": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true
+},
+"cha_wall8": {
+"w": 512,
+"h": 288,
+"layer": "wall",
+"parallax": 1,
+"tile": "x",
+"n": true,
+"emit": true,
+"lights": [
+[
+258,
+186,
+"#3dd2ff",
+230
+],
+[
+421,
+180,
+"#d883ff",
+230
+],
+[
+93,
+188,
+"#86ebff",
+230
+],
+[
+257,
+68,
+"#2195ff",
+81
+],
+[
+92,
+69,
+"#82edff",
+81
+],
+[
+189,
+211,
+"#3cbaff",
+50
+]
+]
+},
+"cha_fill": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"cha_face": {
+"w": 128,
+"h": 128,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"cha_wallfill": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"cha_lip": {
+"w": 256,
+"h": 14,
+"layer": "lip",
+"tile": "x",
+"parallax": 1,
+"anchor": "floor",
+"n": true
+},
+"cha_plat": {
+"w": 96,
+"h": 12,
+"layer": "plat",
+"tile": "x",
+"parallax": 1,
+"anchor": "floor",
+"n": true
+},
+"cha_fg1": {
+"w": 512,
+"h": 135,
+"layer": "fg",
+"parallax": 1.35,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"cha_fg2": {
+"w": 512,
+"h": 193,
+"layer": "fg",
+"parallax": 1.35,
+"tile": "x",
+"anchor": "ceil",
+"n": false
+},
+"cha_candles": {
+"w": 35,
+"h": 84,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+16,
+15,
+"#ffc579",
+230
+]
+]
+},
+"cha_candles2": {
+"w": 42,
+"h": 96,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+21,
+22,
+"#ffcd8f",
+230
+]
+]
+},
+"cha_chandelier": {
+"w": 68,
+"h": 96,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+32,
+53,
+"#ffac4c",
+230
+]
+]
+},
+"cha_chandelier2": {
+"w": 51,
+"h": 112,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+24,
+63,
+"#ffaa5e",
+202
+]
+]
+},
+"cha_lamp": {
+"w": 30,
+"h": 118,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+14,
+47,
+"#ffb93a",
+160
+]
+]
+},
+"cha_pew": {
+"w": 74,
+"h": 37,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_grave1": {
+"w": 32,
+"h": 44,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_grave2": {
+"w": 45,
+"h": 62,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_angel": {
+"w": 60,
+"h": 128,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_angel2": {
+"w": 64,
+"h": 104,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_bell": {
+"w": 73,
+"h": 112,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true
+},
+"cha_bell2": {
+"w": 67,
+"h": 96,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true
+},
+"cha_confession": {
+"w": 56,
+"h": 112,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_altar": {
+"w": 124,
+"h": 111,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+61,
+59,
+"#ffebbf",
+230
+]
+]
+},
+"cha_tomb": {
+"w": 108,
+"h": 37,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_coffin": {
+"w": 32,
+"h": 70,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_boat": {
+"w": 116,
+"h": 30,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_gate": {
+"w": 144,
+"h": 128,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_column": {
+"w": 60,
+"h": 170,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_column2": {
+"w": 73,
+"h": 196,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_saint": {
+"w": 46,
+"h": 88,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+18,
+21,
+"#ffc16f",
+162
+]
+]
+},
+"cha_nets": {
+"w": 48,
+"h": 92,
+"layer": "prop",
+"anchor": "ceil",
+"parallax": 1,
+"n": true
+},
+"cha_weed": {
+"w": 31,
+"h": 92,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_weed2": {
+"w": 39,
+"h": 128,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_organ": {
+"w": 134,
+"h": 104,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_barrel": {
+"w": 24,
+"h": 29,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_crate": {
+"w": 34,
+"h": 23,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true
+},
+"cha_lilies": {
+"w": 64,
+"h": 23,
+"layer": "prop",
+"anchor": "floor",
+"parallax": 1,
+"n": true,
+"emit": true,
+"lights": [
+[
+30,
+8,
+"#ffe0ae",
+77
+]
+]
 }
 }

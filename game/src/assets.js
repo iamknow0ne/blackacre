@@ -3,14 +3,14 @@ export const spr = {}, env = {}, ui = {}; export let man = {}; const base = new 
 const img = u => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => { console.warn('missing', u); r(null); }; i.src = u; });
 const json = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 async function loadSprite(id) { const [j, a, n] = await Promise.all([pack ? pack.spr[id] : json(base + `spr/${id}.json`), img(base + `spr/${id}.png`), img(base + `spr/${id}_n.png`)]); if (!j || !a) return; spr[id] = { id, tx: { a: G.upload(a), n: n && G.upload(n), w: a.width, h: a.height }, an: j.anims, img: a }; }
-export const SPR = ['hero', 'thug', 'gunner', 'hound', 'butcher', 'hog', 'scarecrow', 'crow', 'rotter', 'spitter', 'dolly', 'sowking', 'oldnail', 'harvest', 'penny', 'items', 'hero2', 'arms'];
+export const SPR = ['hero', 'thug', 'gunner', 'hound', 'butcher', 'hog', 'scarecrow', 'crow', 'rotter', 'spitter', 'dolly', 'sowking', 'oldnail', 'harvest', 'penny', 'items', 'hero2', 'arms', 'mourner', 'drowned', 'cherub', 'mother', 'charms'];
 // the web build ships everything as a few sheets described by pack.json; loose files are used otherwise
 let pack = null; const sheets = {}; const sheet = n => sheets[n] ||= img(base + n);
 async function piece(key) { const p = pack[key]; if (!p) return null; const s = await sheet(p[0]); if (!s) return null; const [, x, y, w, h] = p; try { const b = await createImageBitmap(s, x, y, w, h, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); if (b.width === w) return b; } catch (e) { } const [c, g] = canvas(w, h); g.drawImage(s, x, y, w, h, 0, 0, w, h); return c; }
 export async function loadCore(prog) {
   pack = window.__PACK ? await json(base + 'pack.json') : null;
   man = (pack ? pack.man : await json(base + 'env/manifest.json')) || {}; const names = Object.keys(man).filter(k => man[k].layer !== 'ui' && !/wallfill|_card/.test(k)); let d = 0; const tot = SPR.length + names.length + 8, tick = () => prog(++d / tot);
-  const UIN = ['title_bg', 'por_dolly', 'por_sowking', 'por_oldnail', 'por_harvest', 'por_penny', 'por_operator']; const q = [...UIN.map(k => async () => { ui[k] = await img(base + `ui/${k}.png`); }), ...SPR.map(s => () => loadSprite(s)), ...names.map(k => () => loadEnv(k))]; await Promise.all(Array.from({ length: 10 }, async () => { while (q.length) { await q.shift()(); tick(); } }));
+  const UIN = ['title_bg', 'por_dolly', 'por_sowking', 'por_oldnail', 'por_harvest', 'por_mother', 'por_penny', 'por_operator']; const q = [...UIN.map(k => async () => { ui[k] = await img(base + `ui/${k}.png`); }), ...SPR.map(s => () => loadSprite(s)), ...names.map(k => () => loadEnv(k))]; await Promise.all(Array.from({ length: 10 }, async () => { while (q.length) { await q.shift()(); tick(); } }));
 }
 async function loadEnv(k) { const m = man[k]; if (m.layer === 'ui') { ui[k] = await img(base + `ui/${k}.png`); return; } const [a, n] = await Promise.all(pack ? [piece(k), piece(k + '_n')] : [img(base + `env/${k}.png`), m.n === false ? null : img(base + `env/${k}_n.png`)]); if (!a) return; env[k] = { ...m, k, img: a, nimg: n, tx: { a: G.upload(a, 0, 0, { rep: true }), n: n && G.upload(n, 0, 0, { rep: true }), w: a.width, h: a.height } }; }
 // ---- procedural fx atlas ----

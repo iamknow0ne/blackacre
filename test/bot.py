@@ -12,8 +12,8 @@ BOT="""()=>{const b=__ba,S=b.S;b.bot=(sec,o={})=>{let t=0,mode='',jt=0;const dt=
  out.t=+t.toFixed(1);out.hp=S.P.s.hp;out.vials=S.P.s.vials;return out;}}"""
 if __name__=='__main__':
     t=T(480,270);t.js(BOT)
-    AB={'dolly':{},'sowking':{'dash':1,'shotgun':1},'oldnail':{'dash':1,'shotgun':1,'hook':1,'spurs':1},'harvest':{'dash':1,'shotgun':1,'hook':1,'spurs':1,'crowstep':1,'rotgun':1}}
-    LV={'dolly':(100,2,0,0),'sowking':(120,3,1,1),'oldnail':(140,3,2,1),'harvest':(180,4,3,2)};R={'dolly':('g5',6),'sowking':('s5',6),'oldnail':('c4',40),'harvest':('k6',6)}
+    AB={'dolly':{},'sowking':{'dash':1,'shotgun':1},'oldnail':{'dash':1,'shotgun':1,'hook':1,'spurs':1},'mother':{'dash':1,'shotgun':1,'hook':1,'spurs':1,'bell':1},'harvest':{'dash':1,'shotgun':1,'hook':1,'spurs':1,'crowstep':1,'rotgun':1}}
+    LV={'dolly':(100,2,0,0),'sowking':(120,3,1,1),'oldnail':(140,3,2,1),'mother':(160,4,2,2),'harvest':(180,4,3,2)};R={'dolly':('g5',6),'sowking':('s5',6),'oldnail':('c4',40),'mother':('h7',38),'harvest':('k6',6)}
     for b in sys.argv[1:] or R:
         w=0;ts=[];hp=[]
         for i in range(5):
