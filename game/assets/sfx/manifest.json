@@ -515,5 +515,108 @@
   ],
   "gain": 0.8,
   "loop": false
+ },
+ "nailer": {
+  "files": [
+   "nailer1.m4a",
+   "nailer2.m4a",
+   "nailer3.m4a"
+  ],
+  "gain": 0.5,
+  "loop": false
+ },
+ "rifle": {
+  "files": [
+   "rifle.m4a"
+  ],
+  "gain": 1.0,
+  "loop": false
+ },
+ "lever": {
+  "files": [
+   "lever.m4a"
+  ],
+  "gain": 0.5,
+  "loop": false
+ },
+ "furnace": {
+  "files": [
+   "furnace.m4a"
+  ],
+  "gain": 0.6,
+  "loop": true,
+  "loopStart": 0.12,
+  "loopEnd": 2.12
+ },
+ "furnace_on": {
+  "files": [
+   "furnace_on.m4a"
+  ],
+  "gain": 0.6,
+  "loop": false
+ },
+ "zap": {
+  "files": [
+   "zap1.m4a",
+   "zap2.m4a"
+  ],
+  "gain": 0.7,
+  "loop": false
+ },
+ "fuse": {
+  "files": [
+   "fuse.m4a"
+  ],
+  "gain": 0.3,
+  "loop": true,
+  "loopStart": 0.12,
+  "loopEnd": 1.77
+ },
+ "maul_swing": {
+  "files": [
+   "maul_swing1.m4a",
+   "maul_swing2.m4a"
+  ],
+  "gain": 0.75,
+  "loop": false
+ },
+ "maul_hit": {
+  "files": [
+   "maul_hit1.m4a",
+   "maul_hit2.m4a"
+  ],
+  "gain": 0.95,
+  "loop": false
+ },
+ "cleave": {
+  "files": [
+   "cleave1.m4a",
+   "cleave2.m4a",
+   "cleave3.m4a"
+  ],
+  "gain": 0.5,
+  "loop": false
+ },
+ "reap": {
+  "files": [
+   "reap1.m4a",
+   "reap2.m4a"
+  ],
+  "gain": 0.65,
+  "loop": false
+ },
+ "draw": {
+  "files": [
+   "draw.m4a"
+  ],
+  "gain": 0.45,
+  "loop": false
+ },
+ "ignite": {
+  "files": [
+   "ignite.m4a"
+  ],
+  "gain": 0.5,
+  "loop": false
  }
 }

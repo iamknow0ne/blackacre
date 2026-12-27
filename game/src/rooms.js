@@ -54,11 +54,13 @@ room('g5', 'gut', 222, 19, 42, 17, { name: 'n_g5', boss: 'dolly' }, b => {
   b.wall(0, 0, 42, 14, 1); b.p('gut_neon1', 21, 4, { wall: 1 }).p('gut_lampred', 6, 5, { wall: 1 }).p('gut_lampred', 36, 5, { wall: 1 }).p('gut_crowd', 14, 14, { back: 1 }).p('gut_crowd', 29, 14, { back: 1 }).p('gut_ropes', 21, 14, { back: 1 });
   b.l(21, 4, MAG, 260, { i: 1.4 }).l(8, 8, RED, 200).l(34, 8, RED, 200).l(21, 11, '#ffb0d0', 210, { i: .55 }); b.beam(17, 0, 8, 14, MAG, .16, 0);
   b.e('boss', 28, 14, { b: 'dolly' }).e('relic', 34, 14, { a: 'dash', boss: 'dolly' });
+  b.e('arm', 25, 14, { a: 'h', boss: 'dolly' });
 });
 room('g6', 'gut', 40, 19, 34, 17, { name: 'n_g6' }, b => {
   b.shell(2, 2).floor(14); b.exitR(12, 2, 8); b.solid(26, 2, 6, 10); b.plat(8, 11, 6).plat(3, 8, 5).plat(12, 7, 6);
   b.wall(0, 0, 34, 14, 3); b.p('gut_window', 17, 6, { wall: 1 }).p('gut_brazier', 20, 14).p('gut_crates', 12, 14); b.l(17, 6, GRN, 120).l(6, 5, GOLD, 90);
   b.e('heart', 5, 8, { n: 0 }).e('hound', 14, 14).e('hound', 18, 14).e('crate', 10, 14).e('crate', 11, 14);
+  b.e('arm', 15, 7, { a: 'd' });
 });
 room('g7', 'gut', 30, 36, 44, 17, { name: 'n_g7' }, b => {
   b.shell(1, 2).exitL(10).exitR(10); b.floor(14, 0, 8).floor(14, 35, 9); b.solid(8, 16, 27, 1).spike(8, 15, 27); b.root(3, 14, 4, 3); b.solid(21, 15, 2, 1);
@@ -71,6 +73,7 @@ room('s1', 'sla', 222, 36, 72, 17, { name: 'n_s1' }, b => {
   b.wall(0, 0, 72, 14, 1); b.p('sla_hanglamp', 13, 2, { ceil: 1 }).p('sla_carcass', 18, 2, { ceil: 1 }).p('sla_carcass2', 26, 2, { ceil: 1 }).p('sla_vat', 37, 14, { back: 1 }).p('sla_hooks', 32, 2, { ceil: 1 }).p('sla_grinder', 49, 10, { back: 1 }).p('sla_hanglamp', 49, 2, { ceil: 1 }).p('sla_carcass', 60, 2, { ceil: 1 }).p('sla_bin', 65, 14).p('sla_sign', 10, 8, { wall: 1 });
   b.l(13, 4, WHT, 160).l(49, 4, WHT, 150, { flick: .3 }).l(35, 8, SOD, 160).l(68, 8, RED, 120); b.beam(20, 2, 6, 12, SOD, .2, .3).beam(56, 2, 7, 12, SOD, .22, .3);
   b.e('phone', 11, 14, { n: 2 }).e('butcher', 26, 12).e('thug', 38, 14).e('hog', 60, 14).e('butcher', 52, 10).e('crate', 43, 14).e('barrel', 58, 14).e('coin', 37, 10, { v: 15 });
+  b.e('arm', 47, 10, { a: 'n' });
 });
 room('s2', 'sla', 294, 19, 34, 51, { name: 'n_s2' }, b => {
   b.shell(2, 2).floor(48); b.exitL(27).exitR(10).exitR(44); b.solid(0, 31, 14, 2); b.plat(16, 28, 6).plat(24, 25, 7).plat(15, 22, 6).plat(5, 19, 7).plat(14, 16, 6).solid(22, 14, 12, 2);
@@ -95,6 +98,7 @@ room('s5', 'sla', 406, 53, 44, 17, { name: 'n_s5', boss: 'sowking' }, b => {
   b.wall(0, 0, 44, 14, 2); b.p('sla_hanglamp', 12, 2, { ceil: 1 }).p('sla_hanglamp', 32, 2, { ceil: 1 }).p('sla_carcass', 6, 2, { ceil: 1 }).p('sla_carcass2', 22, 2, { ceil: 1 }).p('sla_carcass', 38, 2, { ceil: 1 }).p('sla_grinder', 22, 14, { back: 1 }).p('sla_saw', 12, 14, { back: 1 }).p('sla_saw', 33, 14, { back: 1 });
   b.l(12, 4, WHT, 170).l(32, 4, WHT, 170).l(22, 9, RED, 220, { i: 1.1 }); b.beam(18, 2, 9, 12, SOD, .24, 0);
   b.e('boss', 30, 14, { b: 'sowking' }).e('relic', 36, 14, { a: 'hook', boss: 'sowking' });
+  b.e('arm', 27, 14, { a: 'c', boss: 'sowking' });
 });
 room('s6', 'sla', 364, 19, 86, 17, { name: 'n_s6' }, b => {
   b.shell(2, 2).floor(14).exitL(10).exitR(10); b.solid(14, 11, 6, 3).solid(26, 9, 6, 5); b.air(36, 14, 14, 2).spike(36, 15, 14); b.solid(56, 11, 10, 3).solid(70, 12, 4, 2); b.plat(59, 7, 6);
@@ -106,6 +110,7 @@ room('s7', 'sla', 450, 19, 30, 51, { name: 'n_s7' }, b => {
   b.shell(2, 2).floor(48).exitL(44).exitL(10); b.solid(0, 14, 9, 2); b.solid(20, 41, 8, 2); b.solid(2, 34, 6, 2).solid(20, 27, 8, 2).solid(2, 21, 7, 2);
   b.wall(0, 0, 30, 48, 2); b.p('sla_fan', 15, 12, { wall: 1 }).p('sla_fan', 15, 32, { wall: 1 }).p('sla_hooks', 14, 2, { ceil: 1 }).p('sla_pipe', 24, 38, { wall: 1 }).p('sla_bin', 24, 48); b.l(15, 12, SOD, 180).l(15, 32, SOD, 180).l(8, 44, RED, 140).l(5, 8, WHT, 130); b.beam(10, 0, 9, 44, SOD, .15, 0);
   b.e('ring', 14, 42).e('ring', 17, 36).e('ring', 13, 29).e('ring', 14, 22).e('ring', 15, 16).e('ring', 12, 11).e('tip', 8, 48, { t: 'tip_hook' }).e('gunner', 5, 34).e('butcher', 24, 27).e('thug', 5, 21).e('coin', 25, 40, { v: 30 });
+  b.e('arm', 23, 41, { a: 'f' });
 });
 // ============================ BLACK ACRE ============================
 room('c1', 'corn', -60, 36, 90, 17, { name: 'n_c1' }, b => {
@@ -130,10 +135,12 @@ room('c4', 'corn', -146, 2, 46, 17, { name: 'n_c4', boss: 'oldnail' }, b => {
   b.floor(14).solid(0, 0, 2, 17).exitR(10); b.solid(44, 0, 2, 10); b.plat(8, 9, 6).plat(31, 9, 6);
   b.p('corn_cross', 5, 14, { back: 1 }).p('corn_cross', 40, 14, { back: 1 }).p('corn_deadtree', 22, 14, { back: 1 }).p('corn_row', 4, 14, { back: 1, rep: 5 }); b.l(22, 4, FOG, 260, { sh: 0, i: 1.2 }).l(8, 6, GOLD, 110).l(37, 6, GOLD, 110);
   b.e('boss', 16, 14, { b: 'oldnail' }).e('relic', 9, 14, { a: 'crowstep', boss: 'oldnail' });
+  b.e('arm', 18, 14, { a: 'y', boss: 'oldnail' });
 });
 room('c5', 'corn', -60, 2, 36, 17, { name: 'n_c5' }, b => {
   b.floor(14).solid(34, 0, 2, 17).solid(0, 0, 2, 10); b.air(8, 14, 5, 2).spike(8, 15, 5).air(20, 14, 5, 2).spike(20, 15, 5); b.p('corn_cross', 16, 14).p('corn_cross', 28, 14).p('corn_scarepost', 31, 14, { back: 1 }).p('corn_row', 25, 14, { back: 1 }).p('corn_lantern', 29.5, 14); b.l(29.5, 11, GOLD, 130).l(12, 4, FOG, 220, { sh: 0 });
   b.e('crow', 14, 6).e('crow', 23, 5).e('scarecrow', 17, 14).e('heart', 31, 14, { n: 2 });
+  b.e('arm', 27, 14, { a: 'l' });
 });
 // ============================ THE ROOT CELLAR ============================
 room('k1', 'cel', -100, 53, 40, 34, { name: 'n_k1' }, b => {

@@ -1,4 +1,4 @@
-import * as G from './gl.js'; import { spr, drawSpr, drawFx } from './assets.js'; import { S, Ent, snd, dust, sparks, shake, stop, part, flashLight, blood, ring, chips, explode, debris, meat, slow, decal } from './game.js'; import { TS, move } from './phys.js'; import { rnd, irnd, sign, clamp, approach, ov, pick, lerp } from './util.js'; import { Enemy, wait, act, shootB } from './enemies.js'; import { music, sting } from './audio.js'; import { rumble } from './input.js';
+import * as G from './gl.js'; import { spr, drawSpr, drawFx } from './assets.js'; import { S, Ent, wavefront, snd, dust, sparks, shake, stop, part, flashLight, blood, ring, chips, explode, debris, meat, slow, decal } from './game.js'; import { TS, move } from './phys.js'; import { rnd, irnd, sign, clamp, approach, ov, pick, lerp } from './util.js'; import { Enemy, wait, act, shootB } from './enemies.js'; import { music, sting } from './audio.js'; import { rumble } from './input.js';
 export const BD = { dolly: { w: 40, h: 90, hp: 760, poise: 150, mus: 'boss1', roar: 'boss_roar_dolly', val: 120 }, sowking: { w: 54, h: 104, hp: 1250, poise: 210, mus: 'boss1', roar: 'boss_roar_sow', val: 160 }, oldnail: { w: 38, h: 110, hp: 1500, poise: 220, mus: 'boss1', roar: 'boss_roar_nail', val: 200, wood: 1, fly: 1 }, harvest: { w: 84, h: 100, hp: 2400, poise: 380, mus: 'boss2', roar: 'boss_roar_harvest', val: 400 } };
 export class Boss extends Ent {
   constructor(k, x, y) { const d = BD[k]; super(x, y, d.w, d.h); Object.assign(this, { k, boss: 1, enemy: 1, heavy: 1, hp: d.hp, mhp: d.hp, mpoise: d.poise, poise: d.poise, wood: d.wood, d, sp: spr[k], stagT: 0, noHit: 1, dir: -1, hx: x, awake: 0, fy0: y }); this.play(this.sp?.an.intro ? 'intro' : 'idle'); this.co = null; }
@@ -19,7 +19,7 @@ export class Boss extends Ent {
 }
 const face = e => { if (Math.abs(e.dx) > 4) e.dir = sign(e.dx); };
 const wave = (x, y, dir, sp = 230, dmg = 13, c) => S.bul.push({ own: 'e', k: 'wave', x: x, y: y - 7, vx: dir * sp, vy: 0, dmg, life: 1.5, r: 7, t: 0, sl: 0, c });
-const slam = (e, x, p = 1) => { shake(8 * p); stop(.05); snd('sledge_slam', x); rumble(.9, .7, 180); dust(x, e.fy, 14); chips(x, e.fy - 4, 12, [.5, .48, .48], 1.1); flashLight(x, e.fy - 10, 150, [1, .7, .4], .14); ring(x, e.fy - 4, [1, .9, .7], 1.1, .22); };
+const slam = (e, x, p = 1) => { wavefront(x, e.fy - 8, 96 * p, 9); shake(8 * p); stop(.05); snd('sledge_slam', x); rumble(.9, .7, 180); dust(x, e.fy, 14); chips(x, e.fy - 4, 12, [.5, .48, .48], 1.1); flashLight(x, e.fy - 10, 150, [1, .7, .4], .14); ring(x, e.fy - 4, [1, .9, .7], 1.1, .22); };
 function* go(e, tx, sp, an = 'walk', tmax = 2.4) { let t = 0; while (Math.abs(tx() - e.cx) > 8 && (t += S.dt) < tmax) { const d = sign(tx() - e.cx); e.vx = approach(e.vx, d * sp, 900 * S.dt); face(e); e.play(an); if (e.wall) break; yield; } e.vx = 0; }
 const AI = {
   *dolly(e) { face(e); const f = e.ph === 2, d = e.dist, r = Math.random(); if (d > 150 && r < .5) { // leap slam

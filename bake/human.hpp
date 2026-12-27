@@ -3,8 +3,8 @@
 #include "sdf.hpp"
 struct Body{float hip=25,thigh=12.2,shin=12.6,torso=15.5,neck=3.2,uarm=8.6,farm=8.2,shw=4.6,hipw=2.6;float bulk=1;};
 struct Joints{V P,C,N,Hd,Sn,Sf,En,Ef,Hn,Hf,Kn,Kf,An,Af;M R,T,U,HM,Fn,Ff,FAn,FAf;float ftn,ftf;};
-static Pose stand(){return{{"px",0},{"py",0},{"pz",0},{"lean",4},{"bend",0},{"twist",0},{"head",0},{"na",12},{"ne",22},{"nz",10},{"fa",4},{"fe",26},{"fz",10},{"nfx",-3.5f},{"nfy",2},{"nfr",0},{"ffx",3.5f},{"ffy",2},{"ffr",0},{"roll",0},{"wa",0},{"wo",0},{"alt",0}};}
-static Joints solve(const Body&b,Pose&p){Joints j;j.R=rotZ(-p["roll"]);j.P={p["px"],b.hip+p["py"],p["pz"]};
+static Pose stand(){return{{"px",0},{"py",0},{"pz",0},{"lean",4},{"bend",0},{"twist",0},{"head",0},{"na",12},{"ne",22},{"nz",10},{"fa",4},{"fe",26},{"fz",10},{"nfx",-3.5f},{"nfy",2},{"nfr",0},{"ffx",3.5f},{"ffy",2},{"ffr",0},{"roll",0},{"wa",0},{"wo",0},{"alt",0},{"spin",0},{"wf",0}};}
+static Joints solve(const Body&b,Pose&p){Joints j;j.R=mm(rotZ(-p["roll"]),rotY(-p["spin"]));j.P={p["px"],b.hip+p["py"],p["pz"]};
  j.T=mm(j.R,mm(rotZ(-p["lean"]),rotY(-p["twist"])));M H0=mm(j.R,rotZ(-p["lean"]*.4f));
  j.U=mm(j.T,rotZ(-p["bend"]));j.C=j.P+j.T.y*(b.torso*.5f)+j.U.y*(b.torso*.5f);j.N=j.C+j.U.y*(b.neck*.6f)+j.U.x*.4f;
  j.HM=mm(j.U,rotZ(p["lean"]*.6f+p["bend"]*.7f-p["head"]));j.Hd=j.N+j.HM.y*(b.neck*.9f+1.8f)+j.HM.x*.9f;

@@ -11,12 +11,26 @@ A dark action Metroidvania. You are Crane, a marshal eleven years dead, collecti
 | Shoot | C or K | R2 |
 | Dash | Shift or L | ○ or L1 |
 | Hook | V, F or I | R1 |
-| Switch gun | E or U | R3 or L3 |
+| Switch gun (hold: whole arsenal) | E, Q or U | R3 |
+| Switch blade | G or T | L3 |
 | Flask | R | △ |
 | Stand and aim | O | L2 |
 | Map / pause | M / Esc | Share / Options |
 
 Up + blade launches, down + blade in the air plunges and bounces. The blade can bat bullets back.
+
+## Arsenal
+| Weapon | Where | What it does |
+|---|---|---|
+| Machete, revolver | from the start | |
+| Rotgun, shotgun | abilities, open gates | |
+| Sledge | Big Dolly | slow, cracks the ground |
+| Cleavers | the Sow King | four fast cuts, fill ash quickly |
+| Scythe | Old Nail | long reach, hits everyone, heals a little |
+| Nailer, furnace | the slaughterhouse | rapid nails; short range fire |
+| Rifle | the cornfields | goes through a whole line |
+| Dynamite | the gutters | bounces, then a big blast |
+| Party line | Mr. Penny, 140 teeth | lightning that jumps between bodies |
 
 ## How it is made
 - `game/` the game: plain JavaScript and WebGL2, no framework, no build step.

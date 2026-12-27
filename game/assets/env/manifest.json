@@ -1706,5 +1706,86 @@
 "tile": "x",
 "anchor": "floor",
 "n": false
+},
+"gut_sky3": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"gut_sky4": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"corn_sky3": {
+"w": 640,
+"h": 270,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"corn_sky4": {
+"w": 640,
+"h": 227,
+"layer": "sky",
+"parallax": 0.1,
+"tile": "x",
+"n": false
+},
+"gut_face": {
+"w": 128,
+"h": 128,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"cel_face1": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
+},
+"corn_face": {
+"w": 384,
+"h": 300,
+"layer": "fill",
+"tile": "x",
+"parallax": 1,
+"n": true
+},
+"sla_face": {
+"w": 320,
+"h": 128,
+"layer": "fill",
+"tile": "x",
+"parallax": 1,
+"n": true
+},
+"corn_far3": {
+"w": 720,
+"h": 249,
+"layer": "far",
+"parallax": 0.3,
+"tile": "x",
+"anchor": "floor",
+"n": false
+},
+"corn_bark": {
+"w": 256,
+"h": 256,
+"layer": "fill",
+"tile": "xy",
+"parallax": 1,
+"n": true
 }
 }
