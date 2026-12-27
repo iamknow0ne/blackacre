@@ -23,6 +23,12 @@ precision highp float;in vec2 uv;in vec2 sp,lc;flat in vec4 p2,fl,ti,p5;uniform 
 float h(float n){return fract(sin(n*91.345)*47453.5);}float ns(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(i),h(i+1.),f);}
 vec3 S(vec2 p){p=clamp(p,vec2(1.),R-1.);return texelFetch(A,ivec2(p.x,R.y-p.y),0).rgb;}
 void main(){if(p5.x<.5){float d=sp.y-ti.x;float wx=sp.x+cx;float rp=sin(sp.y*1.7+tm*2.6+wx*.09)*(.4+d*.16)+sin(wx*.31-tm*3.9)*.6;float m=smoothstep(ti.z-.18,ti.z+.16,ns(wx*.045+ti.w)*.65+ns(wx*.17+ti.w*3.)*.35)*smoothstep(0.,.04,lc.x)*smoothstep(1.,.96,lc.x);m*=1.-smoothstep(.45,1.,lc.y);vec3 c=S(vec2(sp.x+floor(rp+.5),ti.x-1.-d*1.7));float l=max(c.r,max(c.g,c.b));float a=m*ti.y;a=min(a,1.);o=vec4((c*(1.0+.7*l))*fl.rgb*a,a*.8);if(d<1.2)o.rgb+=c*a*.35;}
+else if(p5.x>2.5){float d=sp.y-ti.x,wx=sp.x+cx,wy=sp.y+ti.w;float sf=sin(wx*.071+tm*1.7)*.9+sin(wx*.193-tm*2.6)*.6;d-=floor(sf+.5);if(d<0.)discard;
+vec2 w=vec2(sin(wy*.10+tm*1.5+sin(wx*.031+tm*.8)*1.6)*1.7*smoothstep(0.,16.,d),sin(wx*.062+tm*1.2)*.9*smoothstep(4.,22.,d));vec3 r=S(sp+floor(w+.5));
+vec3 m=S(vec2(sp.x+floor(sin(sp.y*1.25+tm*2.4+wx*.08)*(.5+d*.10)+.5),ti.x-2.-d*1.2));float k=exp(-d/ti.z);
+float ca=abs(sin(wx*.083+sin(wy*.061+tm*.8)*1.8+tm*.5)+sin(wy*.107-tm*.7+sin(wx*.047-tm*.45)*2.1))*.5;ca=pow(max(0.,1.-ca*1.5),4.);
+vec3 c=r*mix(vec3(1.),fl.rgb*1.7,clamp(.45+d*.006,0.,.92)*ti.y)+m*k*.95+fl.rgb*ca*(.05+dot(r,vec3(.5)))*exp(-d/130.)*ti.y*.9+fl.rgb*.018*ti.y;
+if(d<1.)c=c*.5+m*.6+fl.rgb*.62;else if(d<3.)c*=.8;o=vec4(c,1);}
 else if(p5.x<1.5){vec2 q=lc-.5;float r=length(q)*2.;float w=1.-smoothstep(0.,.17,abs(r-ti.x));if(w<=.01||r>1.)discard;vec2 n=normalize(q+vec2(1e-4));o=vec4(S(sp-n*w*ti.y)+fl.rgb*w*w*ti.z,1);}
 else{vec2 q=lc*2.-1.;float w=(1.-smoothstep(.4,1.,length(q)))*ti.y;if(w<=.02)discard;vec2 f=vec2(sin(sp.y*.23+tm*7.+sin(sp.x*.13+tm*2.)*2.),.6*sin(sp.x*.19-tm*5.+sp.y*.07))*w*1.5;o=vec4(S(sp+floor(f+.5)),1);}}`;
 const VL = `#version 300 es
